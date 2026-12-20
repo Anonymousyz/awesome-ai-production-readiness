@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
-  "curated_at": "2026-07-16",
-  "catalog_sha256": "5dfd041794c21e0d9c7c4bb83efda51391d755b44160d43bcb0cc2c941d1473e",
-  "count": 57,
+  "curated_at": "2026-12-21",
+  "catalog_sha256": "0df872b06802ae6ed4fbd2fc861e654d579e1183f2ffb981434a68f4fcd20cd6",
+  "count": 66,
   "resources": [
     {
       "name": "OpenAI Evals",
@@ -107,6 +107,58 @@
       "license": null,
       "last_verified": null,
       "authoritative_source": "https://github.com/EleutherAI/lm-evaluation-harness"
+    },
+    {
+      "name": "Inspect AI",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "canonical_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "description": "Open-source evaluation framework for LLMs and agentic tasks, including tool-use sandboxes and custom scorers.",
+      "section": "Evaluation and testing",
+      "type": "evaluation-framework",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/UKGovernmentBEIS/inspect_ai"
+    },
+    {
+      "name": "OpenCompass",
+      "url": "https://github.com/open-compass/opencompass",
+      "canonical_url": "https://github.com/open-compass/opencompass",
+      "description": "Multi-language and Chinese LLM evaluation platform covering reasoning, safety, and domain benchmarks.",
+      "section": "Evaluation and testing",
+      "type": "evaluation-framework",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/open-compass/opencompass"
+    },
+    {
+      "name": "EvalScope",
+      "url": "https://github.com/modelscope/evalscope",
+      "canonical_url": "https://github.com/modelscope/evalscope",
+      "description": "Evaluation and stress-testing framework across Chinese and international model ecosystems.",
+      "section": "Evaluation and testing",
+      "type": "evaluation-framework",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/modelscope/evalscope"
+    },
+    {
+      "name": "Hugging Face lighteval",
+      "url": "https://github.com/huggingface/lighteval",
+      "canonical_url": "https://github.com/huggingface/lighteval",
+      "description": "Lightweight LLM evaluation library for reproducible local and pipeline benchmarking.",
+      "section": "Evaluation and testing",
+      "type": "evaluation-framework",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/huggingface/lighteval"
     },
     {
       "name": "Arize Phoenix",
@@ -356,6 +408,19 @@
       "authoritative_source": "https://oecd.ai/en/ai-principles"
     },
     {
+      "name": "EU AI Act Explorer",
+      "url": "https://artificialintelligenceact.eu/",
+      "canonical_url": "https://artificialintelligenceact.eu/",
+      "description": "Searchable reference to EU AI Act articles, risk tiers, and compliance obligations.",
+      "section": "Responsible AI and governance",
+      "type": "governance-resource",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://artificialintelligenceact.eu/"
+    },
+    {
       "name": "TensorFlow Model Card Toolkit",
       "url": "https://github.com/tensorflow/model-card-toolkit",
       "canonical_url": "https://github.com/tensorflow/model-card-toolkit",
@@ -502,11 +567,11 @@
       "name": "Microsoft Counterfit",
       "url": "https://github.com/Azure/counterfit",
       "canonical_url": "https://github.com/Azure/counterfit",
-      "description": "automation for assessing security of AI systems, with upstream activity to be checked before adoption.",
+      "description": "retained as a historical AI security-assessment reference, not a recommendation for new integrations.",
       "section": "Security and risk frameworks",
       "type": "security-resource",
-      "status": "maintenance-review",
-      "archived": false,
+      "status": "archived",
+      "archived": true,
       "license": null,
       "last_verified": null,
       "authoritative_source": "https://github.com/Azure/counterfit"
@@ -523,6 +588,32 @@
       "license": null,
       "last_verified": null,
       "authoritative_source": "https://github.com/data-privacy-stack/presidio"
+    },
+    {
+      "name": "Cisco AI Defense MCP Scanner",
+      "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "canonical_url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "description": "Security scanner for Model Context Protocol (MCP) servers, tool definitions, and prompt-injection risks.",
+      "section": "Security and risk frameworks",
+      "type": "security-resource",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/cisco-ai-defense/mcp-scanner"
+    },
+    {
+      "name": "Snyk Agent Scan",
+      "url": "https://github.com/snyk/agent-scan",
+      "canonical_url": "https://github.com/snyk/agent-scan",
+      "description": "Security auditing scanner for MCP servers and agentic tool supply chains (formerly Invariant MCP-Scan).",
+      "section": "Security and risk frameworks",
+      "type": "security-resource",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/snyk/agent-scan"
     },
     {
       "name": "LangChain",
@@ -593,11 +684,11 @@
       "name": "Microsoft AutoGen",
       "url": "https://github.com/microsoft/autogen",
       "canonical_url": "https://github.com/microsoft/autogen",
-      "description": "Multi-agent AI application framework.",
+      "description": "retained as a historical multi-agent framework reference, not a recommendation for new integrations.",
       "section": "RAG and agent production patterns",
       "type": "application-framework",
-      "status": "active",
-      "archived": false,
+      "status": "archived",
+      "archived": true,
       "license": null,
       "last_verified": null,
       "authoritative_source": "https://github.com/microsoft/autogen"
@@ -614,6 +705,32 @@
       "license": null,
       "last_verified": null,
       "authoritative_source": "https://github.com/crewAIInc/crewAI"
+    },
+    {
+      "name": "MCP Inspector",
+      "url": "https://github.com/modelcontextprotocol/inspector",
+      "canonical_url": "https://github.com/modelcontextprotocol/inspector",
+      "description": "Developer debugging and protocol-inspection tool for testing Model Context Protocol servers.",
+      "section": "RAG and agent production patterns",
+      "type": "application-framework",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/modelcontextprotocol/inspector"
+    },
+    {
+      "name": "OpenAI Agents SDK",
+      "url": "https://github.com/openai/openai-agents-python",
+      "canonical_url": "https://github.com/openai/openai-agents-python",
+      "description": "Lightweight multi-agent orchestration SDK supporting handoffs, guardrails, and tracing.",
+      "section": "RAG and agent production patterns",
+      "type": "application-framework",
+      "status": "active",
+      "archived": false,
+      "license": null,
+      "last_verified": null,
+      "authoritative_source": "https://github.com/openai/openai-agents-python"
     },
     {
       "name": "MLflow",
@@ -736,7 +853,7 @@
       "name": "Anthropic Cookbook",
       "url": "https://github.com/anthropics/claude-cookbooks",
       "canonical_url": "https://github.com/anthropics/claude-cookbooks",
-      "description": "Practical Claude examples and recipes.",
+      "description": "Practical API prompting, evaluation, and integration recipes.",
       "section": "FDE and deployment workflow",
       "type": "workflow-resource",
       "status": "active",

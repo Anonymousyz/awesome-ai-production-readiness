@@ -32,11 +32,12 @@
 
 | 你需要… | 先看 |
 |---|---|
-| 上线前测试 Prompt、RAG 输出或 Agent | promptfoo、DeepEval、OpenAI Evals、RAGAS |
+| 上线前测试 Prompt、RAG 输出或 Agent | promptfoo、DeepEval、Inspect AI、OpenCompass、EvalScope、lighteval、RAGAS |
+| 审计 MCP 服务与 Agent 工具链安全 | MCP Inspector、Cisco MCP Scanner、Snyk Agent Scan |
 | 监控 LLM 调用链路与线上行为 | Phoenix、Opik、Langfuse、Helicone |
 | 给输入输出加校验与护栏 | Guardrails AI、NeMo Guardrails |
 | 排查 LLM 安全风险 | OWASP LLM Top 10、garak、PyRIT |
-| 编写治理或风险文档 | NIST AI RMF、AI Verify、Responsible AI Toolbox、AI Prototype-to-Production Toolkit |
+| 编写治理或风险文档 | NIST AI RMF、EU AI Act Explorer、AI Verify、Responsible AI Toolbox、AI Prototype-to-Production Toolkit |
 | 评估公平性与模型风险 | Fairlearn、AIF360、Responsible AI Toolbox |
 | 搭建生产级 RAG 或 Agent 应用 | LlamaIndex、LangChain、LangGraph、Haystack、DSPy |
 | 部署模型与推理服务 | BentoML、KServe、Seldon Core、Ray Serve、MLflow |
@@ -67,6 +68,8 @@
 
 - [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit)
 - [Research-to-Decision Toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit)
+- [Quality AI Writing](https://github.com/Anonymousyz/quality-ai-writing)
+- [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team)
 
 ## 使用边界
 
@@ -89,12 +92,12 @@
 
 ```mermaid
 flowchart LR
-    R["README.md<br/><i>人工收录条目,<br/>11 个注册分节</i>"] -->|"export_resources.py<br/>确定性导出,遇到未注册<br/>分节直接报错"| J["data/resources.json<br/><i>schema 2.0,SHA256,<br/>57 条</i>"]
+    R["README.md<br/><i>人工收录条目,<br/>11 个注册分节</i>"] -->|"export_resources.py<br/>确定性导出,遇到未注册<br/>分节直接报错"| J["data/resources.json<br/><i>schema 2.0,SHA256,<br/>66 条</i>"]
     J --- S["resources.schema.json<br/><i>公开 JSON Schema</i>"]
     R --> T["测试(30 项)<br/><i>提交产物必须与重新导出<br/>逐字节一致</i>"]
     J --> T
     T --> CI["每次 push 触发 CI<br/><i>catalog.yml</i>"]
-    CI -->|"每周 + 手动,<br/>strict 策略"| L["check_links.py<br/><i>57 个 URL + 46 条<br/>GitHub 元数据</i>"]
+    CI -->|"每周 + 手动,<br/>strict 策略"| L["check_links.py<br/><i>66 个 URL + 54 条<br/>GitHub 元数据</i>"]
     L --> REP["link-check-report.json<br/><i>提交入库的发布证据:<br/>0 项硬失败</i>"]
 ```
 

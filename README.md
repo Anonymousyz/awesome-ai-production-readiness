@@ -24,6 +24,7 @@ For project status, scope, feedback, and public-material boundaries, see [`STATU
 | Threats and control review | [Security and risk frameworks](#security-and-risk-frameworks) |
 | Governance documentation | [Responsible AI and governance](#responsible-ai-and-governance) |
 | A complete handoff path | [Production path](docs/production_path.md) |
+| Non-algorithmic AI capability mapping | [Evaluation & testing](#evaluation-and-testing) · [Security & risk](#security-and-risk-frameworks) |
 
 The [JSON catalog](data/resources.json) is machine-readable ([how to consume it](docs/using_the_catalog.md)) and the [strict release report](data/link-check-report.json) records link and GitHub metadata coverage. Suggest a resource through the [structured issue form](https://github.com/Anonymousyz/awesome-ai-production-readiness/issues/new?template=resource-suggestion.yml).
 
@@ -54,7 +55,7 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 
 | Item | Value |
 |---|---|
-| Last manual curation review | 2026-07-16 |
+| Last manual curation review | 2026-12-21 |
 | Machine-readable catalog | [`data/resources.json`](data/resources.json) |
 | Curation and exclusion rules | [`docs/curation_policy.md`](docs/curation_policy.md) |
 | Maintenance record | [`MAINTENANCE.md`](MAINTENANCE.md) |
@@ -91,6 +92,10 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 - [Evidently](https://github.com/evidentlyai/evidently): ML and LLM evaluation, monitoring and drift reports.
 - [TruLens](https://github.com/truera/trulens): Evaluation and tracking for LLM applications.
 - [EleutherAI lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness): Language model evaluation harness used across many benchmarks.
+- [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai): Open-source evaluation framework for LLMs and agentic tasks, including tool-use sandboxes and custom scorers.
+- [OpenCompass](https://github.com/open-compass/opencompass): Multi-language and Chinese LLM evaluation platform covering reasoning, safety, and domain benchmarks.
+- [EvalScope](https://github.com/modelscope/evalscope): Evaluation and stress-testing framework across Chinese and international model ecosystems.
+- [Hugging Face lighteval](https://github.com/huggingface/lighteval): Lightweight LLM evaluation library for reproducible local and pipeline benchmarking.
 
 ## Observability and monitoring
 
@@ -119,6 +124,7 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 - [AI Verify](https://github.com/aiverify-foundation/aiverify): AI governance testing framework and software toolkit.
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework): AI Risk Management Framework.
 - [OECD AI Principles](https://oecd.ai/en/ai-principles): International AI policy principles.
+- [EU AI Act Explorer](https://artificialintelligenceact.eu/): Searchable reference to EU AI Act articles, risk tiers, and compliance obligations.
 
 ## Model/system documentation
 
@@ -139,8 +145,10 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 - [OWASP GenAI Security Project](https://genai.owasp.org/): Security and safety resources for generative AI systems.
 - [garak](https://github.com/NVIDIA/garak): LLM vulnerability scanner.
 - [PyRIT](https://github.com/microsoft/PyRIT): Python Risk Identification Tool for generative AI red teaming.
-- [Microsoft Counterfit](https://github.com/Azure/counterfit): **Maintenance review**; automation for assessing security of AI systems, with upstream activity to be checked before adoption.
+- [Microsoft Counterfit](https://github.com/Azure/counterfit): **Archived upstream**; retained as a historical AI security-assessment reference, not a recommendation for new integrations.
 - [Presidio](https://github.com/data-privacy-stack/presidio): Data protection and PII detection/anonymization toolkit.
+- [Cisco AI Defense MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner): Security scanner for Model Context Protocol (MCP) servers, tool definitions, and prompt-injection risks.
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan): Security auditing scanner for MCP servers and agentic tool supply chains (formerly Invariant MCP-Scan).
 
 ## RAG and agent production patterns
 
@@ -149,8 +157,10 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 - [LlamaIndex](https://github.com/run-llama/llama_index): Data framework for LLM and RAG applications.
 - [Haystack](https://github.com/deepset-ai/haystack): Framework for production NLP and RAG pipelines.
 - [DSPy](https://github.com/stanfordnlp/dspy): Programming model for optimizing LM pipelines.
-- [Microsoft AutoGen](https://github.com/microsoft/autogen): Multi-agent AI application framework.
+- [Microsoft AutoGen](https://github.com/microsoft/autogen): **Archived upstream**; retained as a historical multi-agent framework reference, not a recommendation for new integrations.
 - [CrewAI](https://github.com/crewAIInc/crewAI): Multi-agent automation framework.
+- [MCP Inspector](https://github.com/modelcontextprotocol/inspector): Developer debugging and protocol-inspection tool for testing Model Context Protocol servers.
+- [OpenAI Agents SDK](https://github.com/openai/openai-agents-python): Lightweight multi-agent orchestration SDK supporting handoffs, guardrails, and tracing.
 
 ## Deployment and MLOps infrastructure
 
@@ -169,7 +179,7 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 ## FDE and deployment workflow
 
 - [OpenAI Cookbook](https://github.com/openai/openai-cookbook): Practical examples and guides for working with the OpenAI API.
-- [Anthropic Cookbook](https://github.com/anthropics/claude-cookbooks): Practical Claude examples and recipes.
+- [Anthropic Cookbook](https://github.com/anthropics/claude-cookbooks): Practical API prompting, evaluation, and integration recipes.
 
 ---
 
@@ -189,12 +199,12 @@ The catalog's export, schema, and link metadata are produced by a pipeline you c
 
 ```mermaid
 flowchart LR
-    R["README.md<br/><i>curated entries,<br/>11 registered sections</i>"] -->|"scripts/export_resources.py<br/>deterministic, fails on<br/>unregistered sections"| J["data/resources.json<br/><i>schema 2.0, SHA256,<br/>57 entries</i>"]
+    R["README.md<br/><i>curated entries,<br/>11 registered sections</i>"] -->|"scripts/export_resources.py<br/>deterministic, fails on<br/>unregistered sections"| J["data/resources.json<br/><i>schema 2.0, SHA256,<br/>66 entries</i>"]
     J --- S["data/resources.schema.json<br/><i>public JSON Schema</i>"]
     R --> T["tests (30)<br/><i>committed artifact must equal<br/>a fresh re-export, byte for byte</i>"]
     J --> T
     T --> CI["CI on every push<br/><i>.github/workflows/catalog.yml</i>"]
-    CI -->|"weekly + manual,<br/>strict policy"| L["scripts/check_links.py<br/><i>57 URLs + 46 GitHub<br/>metadata records</i>"]
+    CI -->|"weekly + manual,<br/>strict policy"| L["scripts/check_links.py<br/><i>66 URLs + 54 GitHub<br/>metadata records</i>"]
     L --> REP["data/link-check-report.json<br/><i>committed release evidence:<br/>0 hard failures</i>"]
 ```
 
@@ -208,7 +218,7 @@ Contributions must disclose affiliation and explain the concrete production-read
 
 ## Related project
 
-This list is maintained alongside the [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit), which turns the same lens into checklists, examples, schema, and a local CLI. When a readiness review needs to become a decision packet, use the [Research-to-Decision Toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit).
+This list is maintained alongside the [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit), which turns the same lens into checklists, examples, schema, and a local CLI. When a readiness review needs to become a decision packet, use the [Research-to-Decision Toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit). For fast pre-launch red-team checks, use [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team); for pre-sign document review, use [Quality AI Writing](https://github.com/Anonymousyz/quality-ai-writing).
 
 ---
 

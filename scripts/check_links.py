@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+import http.client
 import json
 import os
+import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -70,7 +72,7 @@ def probe(url: str, timeout: float) -> dict:
             if method == "HEAD":
                 continue
             return {"url": url, "status": exc.code, "result": "http_error"}
-        except (URLError, TimeoutError, OSError) as exc:
+        except (http.client.HTTPException, URLError, TimeoutError, OSError) as exc:
             if method == "HEAD":
                 continue
             return {"url": url, "status": None, "result": "network_error", "error": str(exc)}
@@ -93,28 +95,34 @@ def github_metadata(url: str, timeout: float) -> dict | None:
         return None
     owner, repo = coordinates
     api_url = f"https://api.github.com/repos/{owner}/{repo}"
-    try:
-        req = Request(
-            api_url,
-            headers={**request_headers(github_api=True), "Accept": "application/vnd.github+json"},
-        )
-        opener = build_opener(SafeGitHubRedirectHandler())
-        with opener.open(req, timeout=timeout) as response:
-            data = json.load(response)
-        return {
-            "result": "ok",
-            "full_name": data["full_name"],
-            "archived": bool(data["archived"]),
-            "canonical_url": data["html_url"],
-            "pushed_at": data.get("pushed_at"),
-        }
-    except HTTPError as exc:
-        return {
-            "result": "blocked_or_rate_limited" if exc.code in SOFT_STATUS else "http_error",
-            "status": exc.code,
-        }
-    except (URLError, TimeoutError, OSError, ValueError) as exc:
-        return {"result": "network_error", "error": str(exc)}
+    last_error = None
+    for attempt in range(3):
+        try:
+            req = Request(
+                api_url,
+                headers={**request_headers(github_api=True), "Accept": "application/vnd.github+json"},
+            )
+            opener = build_opener(SafeGitHubRedirectHandler())
+            with opener.open(req, timeout=timeout) as response:
+                data = json.load(response)
+            return {
+                "result": "ok",
+                "full_name": data["full_name"],
+                "archived": bool(data["archived"]),
+                "canonical_url": data["html_url"],
+                "pushed_at": data.get("pushed_at"),
+            }
+        except HTTPError as exc:
+            return {
+                "result": "blocked_or_rate_limited" if exc.code in SOFT_STATUS else "http_error",
+                "status": exc.code,
+            }
+        except (http.client.HTTPException, URLError, TimeoutError, OSError, ValueError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(0.5 * (attempt + 1))
+                continue
+    return {"result": "network_error", "error": str(last_error)}
 
 
 def catalog_metadata_issues(row: dict, metadata: dict | None) -> list[str]:

@@ -21,7 +21,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_has_fifty_seven_unique_resources(self):
         rows = self.rows()
-        self.assertEqual(len(rows), 57)
+        self.assertEqual(len(rows), 66)
         self.assertEqual(len(rows), len({row["url"].rstrip("/").lower() for row in rows}))
 
     def test_each_resource_has_stable_machine_fields(self):
@@ -53,7 +53,7 @@ class CatalogTests(unittest.TestCase):
         generated = build_catalog(ROOT / "README.md", committed["curated_at"])
         self.assertEqual(committed, generated)
         self.assertEqual(committed["schema_version"], "2.0")
-        self.assertEqual(committed["count"], 57)
+        self.assertEqual(committed["count"], 66)
         serialized = json.dumps(committed["resources"], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         self.assertEqual(committed["catalog_sha256"], hashlib.sha256(serialized.encode("utf-8")).hexdigest())
 
@@ -168,12 +168,13 @@ class CatalogTests(unittest.TestCase):
             "https://github.com/protectai/rebuff",
             "https://github.com/protectai/llm-guard",
             "https://github.com/tensorflow/model-card-toolkit",
+            "https://github.com/Azure/counterfit",
+            "https://github.com/microsoft/autogen",
         ):
             self.assertEqual(rows[url]["status"], "archived")
             self.assertTrue(rows[url]["archived"])
         for url in (
             "https://github.com/whylabs/whylogs",
-            "https://github.com/Azure/counterfit",
         ):
             self.assertEqual(rows[url]["status"], "maintenance-review")
 
@@ -207,7 +208,7 @@ class CatalogTests(unittest.TestCase):
         text = (ROOT / "docs" / "production_path.md").read_text(encoding="utf-8")
         self.assertIn("ai-prototype-to-production-toolkit", text)
         self.assertIn("research-to-decision-toolkit", text)
-        self.assertIn("accountable human judgment", text)
+        self.assertIn("before a person approves a deployment", text)
 
     def test_license_matrix_and_chinese_v2_boundaries_are_explicit(self):
         scope = (ROOT / "LICENSE-SCOPE.md").read_text(encoding="utf-8-sig")
