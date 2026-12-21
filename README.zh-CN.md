@@ -37,7 +37,7 @@
 | 监控 LLM 调用链路与线上行为 | Phoenix、Opik、Langfuse、Helicone |
 | 给输入输出加校验与护栏 | Guardrails AI、NeMo Guardrails |
 | 排查 LLM 安全风险 | OWASP LLM Top 10、garak、PyRIT |
-| 编写治理或风险文档 | NIST AI RMF、EU AI Act Explorer、AI Verify、Responsible AI Toolbox、AI Prototype-to-Production Toolkit |
+| 编写治理或风险文档 | NIST AI RMF、EU AI Act Explorer、AI Verify、Responsible AI Toolbox、AI Launch Red Team |
 | 评估公平性与模型风险 | Fairlearn、AIF360、Responsible AI Toolbox |
 | 搭建生产级 RAG 或 Agent 应用 | LlamaIndex、LangChain、LangGraph、Haystack、DSPy |
 | 部署模型与推理服务 | BentoML、KServe、Seldon Core、Ray Serve、MLflow |
@@ -60,16 +60,15 @@
 ```text
 按缺口查找工具与标准
   → Awesome AI Production Readiness
-把原型的流程、数据、评估和运行条件放进评审材料
-  → AI Prototype-to-Production Toolkit
-把评审材料整理为可供负责人审议的决策包
+把原型的流程、数据、评估和运行条件交给上线红队核查
+  → AI Launch Red Team
+把评审材料整理为可供负责人审议的决策简报
   → Research-to-Decision Toolkit
 ```
 
-- [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit)
+- [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team)
 - [Research-to-Decision Toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit)
 - [Quality AI Writing](https://github.com/Anonymousyz/quality-ai-writing)
-- [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team)
 
 ## 使用边界
 

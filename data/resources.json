@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "curated_at": "2026-12-21",
-  "catalog_sha256": "0df872b06802ae6ed4fbd2fc861e654d579e1183f2ffb981434a68f4fcd20cd6",
+  "catalog_sha256": "d32322b2238e4562cb7f341d3f56df909bfb2440726aeca8348b57bcd5c5e02d",
   "count": 66,
   "resources": [
     {
@@ -824,17 +824,17 @@
       "authoritative_source": "https://github.com/treeverse/lakeFS"
     },
     {
-      "name": "AI Prototype-to-Production Toolkit",
-      "url": "https://github.com/Anonymousyz/ai-prototype-to-production-toolkit",
-      "canonical_url": "https://github.com/Anonymousyz/ai-prototype-to-production-toolkit",
-      "description": "Maintainer-authored checklists, scorecards, prompts and risk templates for assessing AI prototype readiness.",
+      "name": "AI Launch Red Team",
+      "url": "https://github.com/Anonymousyz/ai-launch-red-team",
+      "canonical_url": "https://github.com/Anonymousyz/ai-launch-red-team",
+      "description": "Maintainer-authored Agent Skill running 8 pre-launch veto checks and 7 review dimensions before an AI workflow enters production.",
       "section": "Production readiness checklists",
       "type": "readiness-checklist",
       "status": "active",
       "archived": false,
       "license": null,
       "last_verified": null,
-      "authoritative_source": "https://github.com/Anonymousyz/ai-prototype-to-production-toolkit"
+      "authoritative_source": "https://github.com/Anonymousyz/ai-launch-red-team"
     },
     {
       "name": "OpenAI Cookbook",

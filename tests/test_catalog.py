@@ -206,7 +206,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_production_path_connects_the_three_public_repositories(self):
         text = (ROOT / "docs" / "production_path.md").read_text(encoding="utf-8")
-        self.assertIn("ai-prototype-to-production-toolkit", text)
+        self.assertIn("ai-launch-red-team", text)
         self.assertIn("research-to-decision-toolkit", text)
         self.assertIn("before a person approves a deployment", text)
 

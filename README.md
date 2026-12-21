@@ -49,7 +49,7 @@ Use the catalog to identify the evidence, controls, and operating ownership a te
 
 ## Production-readiness lens
 
-This catalog keeps resources that help a team define the workflow, gather evidence, design controls, and assign operating responsibility. The related [AI Production Readiness Manifesto](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit/blob/main/MANIFESTO.md) explains that framing in more detail.
+This catalog keeps resources that help a team define the workflow, gather evidence, design controls, and assign operating responsibility. The companion [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team) applies that framing as a pre-launch red-team skill.
 
 This catalog is regenerated from `README.md` and validated by the test suite in [`tests/`](tests/) (30 tests).
 
@@ -174,7 +174,7 @@ This catalog is regenerated from `README.md` and validated by the test suite in 
 
 ## Production readiness checklists
 
-- [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit): Maintainer-authored checklists, scorecards, prompts and risk templates for assessing AI prototype readiness.
+- [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team): Maintainer-authored Agent Skill running 8 pre-launch veto checks and 7 review dimensions before an AI workflow enters production.
 
 ## FDE and deployment workflow
 
@@ -218,7 +218,7 @@ Contributions must disclose affiliation and explain the concrete production-read
 
 ## Related project
 
-This list is maintained alongside the [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit), which turns the same lens into checklists, examples, schema, and a local CLI. When a readiness review needs to become a decision packet, use the [Research-to-Decision Toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit). For fast pre-launch red-team checks, use [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team); for pre-sign document review, use [Quality AI Writing](https://github.com/Anonymousyz/quality-ai-writing).
+This list works alongside three companion repositories: use [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team) for pre-launch red-team checks, [Research-to-Decision Toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit) to turn a readiness review into a decision packet, and [Quality AI Writing](https://github.com/Anonymousyz/quality-ai-writing) for pre-sign document review.
 
 ---
 

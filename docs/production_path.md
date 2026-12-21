@@ -4,7 +4,7 @@ Teams usually move from a demo toward a production decision through a sequence o
 
 | Step | Question | Start with | Companion artifact |
 |---|---|---|---|
-| 1. Frame | Which workflow changes, and who owns the decision? | [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit) | discovery guide, readiness checklist |
+| 1. Frame | Which workflow changes, and who owns the decision? | [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team) | veto checks, readiness review |
 | 2. Test | What counts as acceptable output, and how will failure appear? | Evaluation and testing | evaluation plan, test set, threshold |
 | 3. Control | Which data, permissions, guardrails, logs, and overrides are required? | Guardrails, security, governance, and documentation | risk register, system card, control design |
 | 4. Operate | Who monitors cost, incidents, adoption, and rollback? | Observability, deployment, and MLOps | operating owner, runbook, rollback condition |

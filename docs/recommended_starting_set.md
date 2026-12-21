@@ -13,6 +13,6 @@ This is a compact orientation path, not a ranking.
 | Guardrail orchestration | [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | Programmable conversational controls |
 | AI red teaming | [PyRIT](https://github.com/microsoft/PyRIT) | Structured attack and risk-identification workflows |
 | Model documentation | [Hugging Face Model Cards](https://huggingface.co/docs/hub/model-cards) | Maintained model-card documentation and metadata pattern |
-| Deployment-readiness discussion | [AI Prototype-to-Production Toolkit](https://github.com/Anonymousyz/ai-prototype-to-production-toolkit) | Connects workflow, evidence, governance, and accountability |
+| Deployment-readiness discussion | [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team) | Screens 8 pre-launch veto checks and 7 dimensions before pilot or production |
 
 Before choosing a tool, define the system, users, decision rights, data boundary, failure cost, and evidence needed for launch.
