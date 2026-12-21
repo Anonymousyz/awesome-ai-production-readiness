@@ -14,7 +14,7 @@
   <img src="assets/catalog-map.svg" alt="AI 生产就绪度资源目录，覆盖评估、治理、安全、可观测与部署" width="100%">
 </p>
 
-本仓库按评估、可观测性、安全护栏、治理、文档、部署和运行责任整理公开资源，供团队查找 AI 原型进入真实业务流程前所需的工具与标准。
+本仓库按评估、可观测性、安全护栏、治理、文档、部署与运行责任梳理 66 项公开资源，便于查阅 AI 原型进入真实业务流程前所需的工具与标准。
 
 收录说明、归档状态和机器可读数据见下文。使用某项资源前，仍应结合业务流程、数据边界和风险等级作出判断。
 
@@ -92,13 +92,13 @@
 
 ```mermaid
 flowchart LR
-    R["README.md<br/><i>人工收录条目,<br/>11 个注册分节</i>"] -->|"export_resources.py<br/>确定性导出,遇到未注册<br/>分节直接报错"| J["data/resources.json<br/><i>schema 2.0,SHA256,<br/>66 条</i>"]
+    R["README.md<br/><i>人工收录条目，<br/>11 个注册分节</i>"] -->|"export_resources.py<br/>确定性导出，遇到未注册<br/>分节直接报错"| J["data/resources.json<br/><i>schema 2.0，SHA256，<br/>66 项</i>"]
     J --- S["resources.schema.json<br/><i>公开 JSON Schema</i>"]
-    R --> T["测试(30 项)<br/><i>提交产物必须与重新导出<br/>逐字节一致</i>"]
+    R --> T["测试（30 项）<br/><i>提交产物必须与重新导出<br/>逐字节一致</i>"]
     J --> T
     T --> CI["每次 push 触发 CI<br/><i>catalog.yml</i>"]
-    CI -->|"每周 + 手动,<br/>strict 策略"| L["check_links.py<br/><i>66 个 URL + 54 条<br/>GitHub 元数据</i>"]
-    L --> REP["link-check-report.json<br/><i>提交入库的发布证据:<br/>0 项硬失败</i>"]
+    CI -->|"每周 + 手动，<br/>strict 策略"| L["check_links.py<br/><i>66 项资源链接 + 54 项<br/>GitHub 元数据</i>"]
+    L --> REP["link-check-report.json<br/><i>提交入库的发布证据：<br/>0 项硬失败</i>"]
 ```
 
 ## 本地验证
@@ -109,7 +109,7 @@ python -m unittest discover -s tests -v
 python scripts/check_links.py --metadata-policy strict
 ```
 
-导出脚本会把英文 README 中的资源条目转换为 `data/resources.json`。重复 URL、非法日期、未来日期和 `last_verified > curated_at` 会直接报错。链接检查区分正常响应、访问限制、明确失败、元数据不一致和元数据未核验；自动化检查不能替代人工判断资源质量。本地运行 strict 元数据核验前建议先设置 `GITHUB_TOKEN` 环境变量，否则容易因 GitHub API 限流报“元数据未核验”。
+导出脚本会把英文 README 中的资源条目转换为 `data/resources.json`。重复 URL、非法日期、未来日期和 `last_verified > curated_at` 会直接报错。链接检查区分正常响应、访问限制、明确失败、元数据不一致和元数据未核验；自动化检查不能替代人工判断资源质量。本地运行 strict 元数据核验前建议先设置 `GITHUB_TOKEN` 环境变量，避免因 GitHub API 限流提示“元数据未核验”。
 
 ## 贡献与许可
 
