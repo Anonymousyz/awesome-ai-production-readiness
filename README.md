@@ -51,7 +51,7 @@ Use the catalog to identify the evidence, controls, and operating ownership a te
 
 This catalog keeps resources that help a team define the workflow, gather evidence, design controls, and assign operating responsibility. The companion [AI Launch Red Team](https://github.com/Anonymousyz/ai-launch-red-team) applies that framing as a pre-launch red-team skill.
 
-This catalog is regenerated from `README.md` and validated by the test suite in [`tests/`](tests/) (30 tests).
+This catalog is regenerated from `README.md` and validated by the test suite in [`tests/`](tests/) (31 tests).
 
 | Item | Value |
 |---|---|
@@ -201,7 +201,7 @@ The catalog's export, schema, and link metadata are produced by a pipeline you c
 flowchart LR
     R["README.md<br/><i>curated entries,<br/>11 registered sections</i>"] -->|"scripts/export_resources.py<br/>deterministic, fails on<br/>unregistered sections"| J["data/resources.json<br/><i>schema 2.0, SHA256,<br/>66 entries</i>"]
     J --- S["data/resources.schema.json<br/><i>public JSON Schema</i>"]
-    R --> T["tests (30)<br/><i>committed artifact must equal<br/>a fresh re-export, byte for byte</i>"]
+    R --> T["tests (31)<br/><i>committed artifact must equal<br/>a fresh re-export, byte for byte</i>"]
     J --> T
     T --> CI["CI on every push<br/><i>.github/workflows/catalog.yml</i>"]
     CI -->|"weekly + manual,<br/>strict policy"| L["scripts/check_links.py<br/><i>66 URLs + 54 GitHub<br/>metadata records</i>"]

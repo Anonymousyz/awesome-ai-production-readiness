@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Anonymousyz/awesome-ai-production-readiness/v0.3.4/data/resources.schema.json",
+  "$id": "https://raw.githubusercontent.com/Anonymousyz/awesome-ai-production-readiness/v0.4.0/data/resources.schema.json",
   "$comment": "JSON Schema validates field types and per-resource status invariants. Equality of count to resources length and catalog_sha256 to the canonical serialization is enforced by the exporter and repository tests because standard JSON Schema cannot express those cross-field calculations.",
   "title": "Awesome AI Production Readiness catalog",
   "type": "object",

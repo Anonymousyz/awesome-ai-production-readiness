@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.4.0 — 2026-12-27
+
+- Synchronized the pipeline diagram and prose test count (`31` tests) and versioned the public JSON Schema `$id` and `CITATION.cff` to `v0.4.0`.
 
 - Refreshed catalog review date to `2026-12-21` and expanded from 57 to **66** unique resources (+9), adding Agent evaluation harnesses (`Inspect AI`, `lighteval`), Chinese & multilingual evaluation frameworks (`OpenCompass`, `EvalScope`), MCP security & protocol inspection (`Cisco AI Defense MCP Scanner`, `Snyk Agent Scan` [canonical move from `invariantlabs-ai/mcp-scan`], `MCP Inspector`), `OpenAI Agents SDK`, and `EU AI Act Explorer`.
 - Marked `Azure/counterfit` and `microsoft/autogen` as `**Archived upstream**;` after strict GitHub metadata verification on `2026-12-21`.

@@ -93,7 +93,7 @@
 flowchart LR
     R["README.md<br/><i>人工收录条目，<br/>11 个注册分节</i>"] -->|"export_resources.py<br/>确定性导出，遇到未注册<br/>分节直接报错"| J["data/resources.json<br/><i>schema 2.0，SHA256，<br/>66 项</i>"]
     J --- S["resources.schema.json<br/><i>公开 JSON Schema</i>"]
-    R --> T["测试（30 项）<br/><i>提交产物必须与重新导出<br/>逐字节一致</i>"]
+    R --> T["测试（31 项）<br/><i>提交产物必须与重新导出<br/>逐字节一致</i>"]
     J --> T
     T --> CI["每次 push 触发 CI<br/><i>catalog.yml</i>"]
     CI -->|"每周 + 手动，<br/>strict 策略"| L["check_links.py<br/><i>66 项资源链接 + 54 项<br/>GitHub 元数据</i>"]

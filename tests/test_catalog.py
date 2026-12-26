@@ -62,7 +62,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(schema["properties"]["schema_version"]["const"], "2.0")
         self.assertEqual(
             schema["$id"],
-            "https://raw.githubusercontent.com/Anonymousyz/awesome-ai-production-readiness/v0.3.4/data/resources.schema.json",
+            "https://raw.githubusercontent.com/Anonymousyz/awesome-ai-production-readiness/v0.4.0/data/resources.schema.json",
         )
         self.assertIn("count", schema.get("$comment", ""))
         resource = schema["$defs"]["resource"]

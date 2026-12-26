@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Anonymousyz/awesome-ai-production-readiness"
 url: "https://github.com/Anonymousyz/awesome-ai-production-readiness"
 license: CC0-1.0
-version: 0.3.4
-date-released: 2026-07-16
+version: 0.4.0
+date-released: 2026-12-27
 abstract: >-
   A curated, machine-readable catalog of public resources for AI evaluation,
   observability, guardrails, governance, security, documentation, deployment,
